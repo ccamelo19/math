@@ -4,6 +4,21 @@ Formally verified mathematics in **Lean 4**.
 
 ## Proofs
 
+### OEIS A233332 — Congruence for 4-step composition sums
+- **File:** [`proofs/oeis-a233332.lean`](proofs/oeis-a233332.lean) (self-contained formalization + proof, OEIS [A233332](https://oeis.org/A233332))
+- **Conjecture proved (L. Edson Jeffery, 2013):** Let $c_n(e) = [x^e] \frac{1-x}{1-2x+x^n}$ be the $(n-1)$-step Fibonacci sequence. For all $n \ge 3$ and $1 \le k \le n - 1$ (in particular $1 \le k \le \lfloor n/2 \rfloor$),
+  $$A(n, k) = \sum_{t_0, t_1, t_2, t_3 \in \{1, \dots, n-1\}} c_n(e_0) c_n(e_1) c_n(e_2) c_n(e_3) \equiv n - 2 \pmod{2^{n-3}},$$
+  where $e_0 = t_3 - t_0 + k$, $e_1 = t_0 - t_1 + (n - k)$, $e_2 = t_1 - t_2 + k$, $e_3 = t_2 - t_3 + (n - k)$.
+- **Verification:** Kernel-checked in Lean 4 with zero `sorry` and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+- **Proof Idea:** Pair tuples under the 180-degree rotation involution $\sigma(t_0, t_1, t_2, t_3) = (t_2, t_3, t_0, t_1)$, which swaps $(e_0, e_1) \leftrightarrow (e_2, e_3)$ and preserves every summand. Non-fixed points have at most one $e_i \ge n$, so the 2-adic bounds $2^{e-1} \mid c_n(e)$ ($e < n$) and $2^{e-n-1} \mid c_n(e)$ ($n \le e < 2n$) give $2^{n-4} \mid P(t)$, and pairing $\{t, \sigma(t)\}$ yields $2^{n-3} \mid 2 P(t)$. Fixed points ($t_0 = t_2, t_1 = t_3$) contribute $0 \pmod{2^{n-3}}$ except for the $(n - 1 - k) + (k - 1) = n - 2$ boundary pairs with $\{e_0, e_1\} = \{0, n\}$, each contributing $(2^{n-1} - 1)^2 \equiv 1 \pmod{2^{n-3}}$.
+
+### OEIS A196837 — Numerator polynomial coefficients for harmonic-type sums
+- **Statement:** [`statements/oeis-a196837.lean`](statements/oeis-a196837.lean) (from `lefttosolve2/open-math-agents`, OEIS [A196837](https://oeis.org/A196837))
+- **Proof:** [`proofs/oeis-a196837.lean`](proofs/oeis-a196837.lean)
+- **Theorem (Wolfdieter Lang, 2011):** For $n \ge 1$ and $0 \le m < n$, the coefficient $T(n, m) = [x^m] \sum_{j=1}^n \prod_{k \ne j} (1 - k x)$ equals $(n - m) \, s_1(n + 1, n + 1 - m)$, where $s_1$ are the signed Stirling numbers of the first kind.
+- **Verification:** Kernel-checked in Lean 4 with zero `sorry` and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+- **Proof Idea:** Let $Q_n(x) = \prod_{k=1}^n (1 - k x)$ and $R_n(x) = \prod_{j=0}^n (x - j)$. By the product rule, $P_n(x) = n Q_n(x) - x Q_n'(x)$, so $[x^m] P_n(x) = (n - m) [x^m] Q_n(x)$. Induction on $n$ shows $[x^m] Q_n(x) = [x^{n+1-m}] R_n(x) = s_1(n + 1, n + 1 - m)$.
+
 ### OEIS A065129 — Odd continued-fraction periods of $\sqrt{m}$ dividing $m$
 - **File:** [`proofs/oeis-a065129.lean`](proofs/oeis-a065129.lean) (self-contained formalization + proof, OEIS [A065129](https://oeis.org/A065129))
 - **Conjecture proved:** If the continued-fraction period $L = \mathrm{A003285}(m)$ of $\sqrt{m}$ divides $m$, then $L$ is either even or in $\mathrm{A004613}$ (all prime factors $\equiv 1 \pmod 4$). We also prove the stronger corollary that every odd term $m$ of A065129 belongs to $\mathrm{A004613}$.
