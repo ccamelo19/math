@@ -19,7 +19,7 @@
 \title[Proof of a $q$-Supercongruence Conjecture of Guo and Wang]{%
   Proof of a $q$-Supercongruence Conjecture of Guo and Wang}
 
-\author{Camelo}
+\author{Clinton Camelo}
 \address{Department of Physics, University of Warwick, Coventry CV4 7AL, United Kingdom}
 
 \date{\today}
@@ -31,7 +31,7 @@
 
 \begin{abstract}
 We prove a $q$-supercongruence conjecture recently proposed by V.~J.~W.~Guo and C.~Wang
-(arXiv:2501.09626, Conjecture~1), which states that for any positive integer $n \equiv 1 \pmod{4}$,
+(arXiv:2501.09626, Conjecture~4.1), which states that for any positive integer $n \equiv 1 \pmod{4}$,
 \[
 \sum_{k=0}^{n-1}(-1)^k [6k+1]\frac{(q;q^2)_k^3}{(q^4;q^4)_k^3} q^{3k^2}
 \equiv
@@ -69,10 +69,10 @@ between rational functions in $q$ means that the numerator of $A(q) - B(q)$ (in 
 is divisible by $M(q)$ in $\Q[q]$ (or $\Q(a)[q]$ when a parameter $a$ is present) and its
 denominator is coprime to $M(q)$.
 
-In \cite[Conjecture~1]{GuoWang2025}, Guo and Wang proposed the following $q$-analogue of
+In \cite[Conjecture~4.1]{GuoWang2025}, Guo and Wang proposed the following $q$-analogue of
 \eqref{eq:p4-equiv}:
 
-\begin{theorem}[Conjecture 1 of Guo--Wang \cite{GuoWang2025}]\label{thm:main}
+\begin{theorem}[Conjecture 4.1 of Guo--Wang \cite{GuoWang2025}]\label{thm:main}
 Let $n \equiv 1 \pmod{4}$ be a positive integer. Then
 \begin{equation}\label{eq:main}
 \sum_{k=0}^{n-1}(-1)^k [6k+1]\frac{(q;q^2)_k^3}{(q^4;q^4)_k^3} q^{3k^2}
@@ -214,10 +214,16 @@ and $\frac{n+3}{4} \le k \le n - 1$. In $R_{\mathrm{head}}$, the denominator
 $(aq^4;q^4)_k(q^4/a;q^4)_k$ only has zeros at $a = \zeta^{\pm 4i}$ with $1 \le i \le \frac{n-1}{4}$;
 since $\gcd(4,n) = 1$ and $\frac{n+3}{4} \le j \le \frac{n-1}{2}$, none of these equals $a_0 = \zeta^{-4j}$,
 so $R_{\mathrm{head}}(q;a)/(1-q^n)\big|_{q=\zeta}$ is regular at $a_0$.
-In $R_{\mathrm{tail}}$, every term contains a single factor $(1 - q^n)$ from $(q;q^4)_k$; dividing by
-$(1 - q^n)$ and setting $q = \zeta$, the terms for $\frac{n+3}{4} \le k \le n - 1$ cancel identically
-in pairs $k \leftrightarrow \frac{5n-1}{4} - k$ (with the middle term vanishing when $8k+1 \equiv 0 \pmod{n}$).
-Thus $R_{\mathrm{tail}}(q;a) \equiv 0 \pmod{\Phi_n(q)^2}$, so $B_n(a)$ is regular at $a_0$.
+In $R_{\mathrm{tail}}$, every term contains a single factor $(1 - q^n)$ from $(q;q^4)_k$ (at index
+$i = \frac{n-1}{4}$). Dividing by $(1 - q^n)$ and setting $q = \zeta$, the terms for
+$\frac{n+3}{4} \le k \le n - 1$ cancel identically in pairs $k \leftrightarrow k' = \frac{5n-1}{4} - k$:
+indeed, $\zeta^{8k'+1} = \zeta^{-(8k+1)}$ gives $[8k'+1]_\zeta = -\zeta^{-(8k+1)}[8k+1]_\zeta$,
+while reversing the products $(a\zeta;\zeta^4)_k / (a\zeta^4;\zeta^4)_k$ and $(\zeta/a;\zeta^4)_k / (\zeta^4/a;\zeta^4)_k$
+(and $(\zeta;\zeta^4)_k / (\zeta^4;\zeta^4)_k$ with the $(1-\zeta^n)$ factor removed) using $\zeta^n = 1$
+transforms the $k'$-th summand into the negative of the $k$-th summand (with the self-paired middle term
+vanishing because $8k+1 \equiv 0 \pmod{n}$ implies $[8k+1]_\zeta = 0$).
+Thus $R_{\mathrm{tail}}(q;a)/(1-q^n)\big|_{q=\zeta} \equiv 0$ identically as a rational function of $a$
+(so $R_{\mathrm{tail}}(q;a) \equiv 0 \pmod{\Phi_n(q)^2}$), and therefore $B_n(a)$ is regular at $a_0$.
 
 \medskip
 \noindent\textbf{Regularity of $A_n(a)$ at $a_0 = \zeta^{-4j}$.}
@@ -227,11 +233,22 @@ $3 \le 4j - n \le n - 2$, so the numerator factor $(1 - a q^{4j-n})$ first appea
 at $k_0 = 2j - \frac{n-1}{2} \le j$, whereas $(1 - a q^{4j})$ first appears in $(aq^4;q^4)_k$ at $k = j$.
 Similarly, in $(q/a;q^2)_k$, the factor $(1 - q^{3n-4j}/a)$ first appears at $k = \frac{3n+1}{2} - 2j = n - j + M + 1$,
 while $(1 - q^{4(n-j)}/a)$ first appears in $(q^4/a;q^4)_k$ at $k = n - j$.
+Note that no second zero can arise from $(aq^4;q^4)_k$ or $(q^4/a;q^4)_k$ at $a_0 = \zeta^{-4j}$, since
+$\gcd(4,n) = 1$ and $j + n > n - 1$, $2n - j \ge \frac{3n+1}{2} > n - 1$.
 Consequently, at $(q,a) = (\zeta, a_0)$, every summand $u_k(q,a)/(1-q^n)\big|_{q=\zeta}$ has at most
-a simple pole at $a = a_0$, and a nonzero residue occurs \emph{only} in two equal-length blocks:
+a simple pole at $a = a_0$:
+\begin{itemize}
+  \item For $0 \le k < j$, neither denominator factor vanishes at $a_0$, so the residue is $0$.
+  \item For $\frac{n+1}{2} \le k \le n - j - 1$, $(q;q^2)_k$ already supplies a factor $(1 - q^n)$ cancelling
+  the denominator $1 - q^n$, while $(1 - a\zeta^{4j-n})/(1 - a\zeta^{4j}) = 1$ and $(q^4/a;q^4)_k$ has not
+  yet vanished at $a_0$ (since $k < n - j$), so the summand is regular at $a_0$ with residue $0$.
+  \item For $n - j + M < k \le n - 1$, $(q/a;q^2)_k$ supplies $(1 - \zeta^{3n-4j}/a)$, which cancels the
+  simple pole $(1 - \zeta^{4(n-j)}/a)^{-1}$, giving residue $0$.
+\end{itemize}
+Thus a nonzero residue occurs \emph{only} in two equal-length blocks:
 \begin{itemize}
   \item \textbf{Block 1:} $k = j + s$ for $0 \le s \le M$, where $(1 - a q^{4j-n})/(1 - a q^{4j}) = 1 - \frac{a q^{4j-n}(1-q^n)}{1-a q^{4j}}$ produces a simple pole at $a = a_0$ after dividing by $1 - q^n$.
-  \item \textbf{Block 2:} $k = n - j + s$ for $0 \le s \le M$, where $(q;q^2)_k$ contributes $(1 - q^n)$, $(1 - a\zeta^{4j-n})/(1 - a\zeta^{4j}) = 1$, and $(1 - \zeta^{4(n-j)}/a)^{-1}$ produces a simple pole at $a = a_0$.
+  \item \textbf{Block 2:} $k = n - j + s$ for $0 \le s \le M$, where $(q;q^2)_k$ contributes $(1 - q^n)$, $(1 - a\zeta^{4j-n})/(1 - a\zeta^{4j}) = 1$, and $(1 - \zeta^{4(n-j)}/a)^{-1}$ produces a simple pole at $a = a_0$ (since $2n - j > n - 1$, no second factor vanishes in $(q^4/a;q^4)_k$).
 \end{itemize}
 Using $\zeta^n = 1$, $a_0 = \zeta^{-4j}$, and $2M = n - 1 - 2j$, factoring out the $s = 0$ term
 $r_1(0)$ (resp.\ $r_2(0)$) of the normalized residue $\lim_{a \to a_0}(1 - a\zeta^{4j}) \lim_{q\to\zeta} u_k(q,a)/(1-q^n)$
@@ -307,6 +324,13 @@ $L_n(q) \equiv R_n(q)$ modulo $[n]\Phi_n(q)^2$. Combining these two congruences 
 $L_n(q) \equiv R_n(q)$ modulo $[n]\Phi_n(q)^3$, completing the proof.
 \end{proof}
 
+\begin{remark}[Formal verification in Lean~4]
+A complete, self-contained, zero-\texttt{sorry} formalization of Theorem~\ref{thm:main} (including
+both the rational-function congruence in $\Q(q)$ and the cleared-denominator polynomial divisibility
+in $\Q[q]$, verified in Lean~4 against Mathlib using only the standard axioms) is publicly available at
+\url{https://github.com/ccamelo19/math/tree/main/proofs/guo_wang_2501_09626}.
+\end{remark}
+
 \begin{thebibliography}{9}
 
 \bibitem{GasperRahman2004}
@@ -328,7 +352,7 @@ A $q$-microscope for supercongruences,
 \bibitem{Mao2024}
 G.-S.~Mao,
 Proofs of two supercongruences of Sun,
-\emph{Ramanujan J.} (2024), cited in \cite{GuoWang2025}.
+\emph{Ramanujan J.} (2024).
 
 \bibitem{Sun2012}
 Z.-W.~Sun,
