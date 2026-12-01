@@ -4,6 +4,12 @@ Formally verified mathematics in **Lean 4**.
 
 ## Proofs
 
+### OEIS A065129 — Odd continued-fraction periods of $\sqrt{m}$ dividing $m$
+- **File:** [`proofs/oeis-a065129.lean`](proofs/oeis-a065129.lean) (self-contained formalization + proof, OEIS [A065129](https://oeis.org/A065129))
+- **Conjecture proved:** If the continued-fraction period $L = \mathrm{A003285}(m)$ of $\sqrt{m}$ divides $m$, then $L$ is either even or in $\mathrm{A004613}$ (all prime factors $\equiv 1 \pmod 4$). We also prove the stronger corollary that every odd term $m$ of A065129 belongs to $\mathrm{A004613}$.
+- **Verification:** Kernel-checked in Lean 4 with zero `sorry` and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+- **Proof Idea:** Using the division-free Lagrange recurrence for the simple continued fraction of $\sqrt{m}$, the $(k)$-th convergent satisfies $p_k^2 - m q_k^2 = (-1)^{k+1} Q_{k+1}$. When the period $L$ is odd, $Q_L = 1$ yields a negative Pell solution $p_{L-1}^2 - m q_{L-1}^2 = -1$. Reducing modulo any odd prime $p \mid m$ (and in particular any prime $p \mid L$) shows $-1$ is a square mod $p$, forcing $p \equiv 1 \pmod 4$.
+
 ### OEIS A005243 — Infinitely many omissions in Hofstadter's consecutive-sum sequence
 - **Statement:** [`statements/oeis-a005243.lean`](statements/oeis-a005243.lean) (from `lefttosolve2/open-math-agents`, OEIS [A005243](https://oeis.org/A005243))
 - **Proof:** [`proofs/oeis-a005243.lean`](proofs/oeis-a005243.lean)
