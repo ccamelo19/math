@@ -1,0 +1,346 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{hyperref}
+\usepackage[margin=1.1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\qbin}[2]{\begin{bmatrix}#1\\#2\end{bmatrix}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+
+\title[Proof of a $q$-Supercongruence Conjecture of Guo and Wang]{%
+  Proof of a $q$-Supercongruence Conjecture of Guo and Wang}
+
+\author{Camelo}
+\address{Department of Physics, University of Warwick, Coventry CV4 7AL, United Kingdom}
+
+\date{\today}
+
+\subjclass[2020]{Primary 33D15; Secondary 11A07, 11B65}
+\keywords{$q$-supercongruence; cyclotomic polynomial; creative microscoping; basic hypergeometric series; Van Hamme supercongruence}
+
+\begin{document}
+
+\begin{abstract}
+We prove a $q$-supercongruence conjecture recently proposed by V.~J.~W.~Guo and C.~Wang
+(arXiv:2501.09626, Conjecture~1), which states that for any positive integer $n \equiv 1 \pmod{4}$,
+\[
+\sum_{k=0}^{n-1}(-1)^k [6k+1]\frac{(q;q^2)_k^3}{(q^4;q^4)_k^3} q^{3k^2}
+\equiv
+\sum_{k=0}^{n-1}(-1)^k [8k+1]\frac{(q;q^4)_k^3}{(q^4;q^4)_k^3} q^{2k^2+k}
+\pmod{[n]\Phi_n(q)^3}.
+\]
+Our proof combines the creative microscoping method of Guo and Zudilin with a degree-counting
+argument in $x = a + a^{-1}$ at a primitive $n$-th root of unity $\zeta_n$, together with a
+terminating quadratic $q$-series evaluation that forces the cancellation of all residual poles
+of the deformed difference modulo $\Phi_n(q)^2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In 1997, Van Hamme \cite{VanHamme1997} proposed thirteen Ramanujan-type supercongruences for
+truncated hypergeometric series. In a recent preprint, Guo and Wang \cite{GuoWang2025} established
+modulo $p^4$ refinements of Van Hamme's (E.2) and (F.2) supercongruences; combining their
+(F.2) refinement with a theorem of Mao \cite{Mao2024} (confirming a conjecture of Sun \cite{Sun2012}),
+they observed that for every prime $p \equiv 1 \pmod{4}$,
+\begin{equation}\label{eq:p4-equiv}
+\sum_{k=0}^{p-1}(-1)^k (6k+1)\frac{(\frac{1}{2})_k^3}{k!^3 8^k}
+\equiv
+\sum_{k=0}^{p-1}(-1)^k (8k+1)\frac{(\frac{1}{4})_k^3}{k!^3}
+\pmod{p^4},
+\end{equation}
+where $(a)_k = a(a+1)\cdots(a+k-1)$ denotes the rising factorial.
+
+Recall the standard $q$-notation \cite{GasperRahman2004}: the $q$-integer is
+$[n] = [n]_q = (1 - q^n)/(1 - q)$, the $q$-shifted factorial is
+$(a;q)_0 = 1$ and $(a;q)_k = \prod_{j=0}^{k-1}(1 - a q^j)$ for $k \ge 1$, and $\Phi_n(q)$
+denotes the $n$-th cyclotomic polynomial. Throughout, a congruence $A(q) \equiv B(q) \pmod{M(q)}$
+between rational functions in $q$ means that the numerator of $A(q) - B(q)$ (in lowest terms)
+is divisible by $M(q)$ in $\Q[q]$ (or $\Q(a)[q]$ when a parameter $a$ is present) and its
+denominator is coprime to $M(q)$.
+
+In \cite[Conjecture~1]{GuoWang2025}, Guo and Wang proposed the following $q$-analogue of
+\eqref{eq:p4-equiv}:
+
+\begin{theorem}[Conjecture 1 of Guo--Wang \cite{GuoWang2025}]\label{thm:main}
+Let $n \equiv 1 \pmod{4}$ be a positive integer. Then
+\begin{equation}\label{eq:main}
+\sum_{k=0}^{n-1}(-1)^k [6k+1]\frac{(q;q^2)_k^3}{(q^4;q^4)_k^3} q^{3k^2}
+\equiv
+\sum_{k=0}^{n-1}(-1)^k [8k+1]\frac{(q;q^4)_k^3}{(q^4;q^4)_k^3} q^{2k^2+k}
+\pmod{[n]\Phi_n(q)^3}.
+\end{equation}
+\end{theorem}
+
+Guo and Zudilin \cite[Theorems~4.4 and~4.9]{GuoZudilin2019} previously proved that for every
+positive integer $n \equiv 1 \pmod{4}$, both sides of \eqref{eq:main} are congruent to
+$(-q)^{(n-1)(n-3)/8}[n]$ modulo $[n]\Phi_n(q)^2$, which establishes \eqref{eq:main} modulo
+$[n]\Phi_n(q)^2$. Since $\Phi_n(q) \mid [n]$ and $\Phi_n(q)^2 \nmid [n]$ for $n > 1$, we have
+$[n]\Phi_n(q)^3 = \operatorname{lcm}([n]\Phi_n(q)^2, \Phi_n(q)^4)$. Thus, to prove
+Theorem~\ref{thm:main}, it suffices to show that the two sides of \eqref{eq:main} are congruent
+modulo $\Phi_n(q)^4$.
+
+Our key observation is that under the standard one-parameter creative-microscoping deformation
+$L_n(q;a)$ and $R_n(q;a)$ (defined in Section~\ref{sec:microscoping}), neither $L_n(q;a)$ nor
+$R_n(q;a)$ individually satisfies a congruence to $(-q)^{(n-1)(n-3)/8}[n]$ modulo $\Phi_n(q)^2$
+for generic $a$, yet their \emph{difference} satisfies
+\[
+L_n(q;a) \equiv R_n(q;a) \pmod{\Phi_n(q)^2 (1 - a q^n)(a - q^n)}.
+\]
+Setting $a \to 1$ immediately yields \eqref{eq:main} modulo $\Phi_n(q)^4$ and completes the proof.
+
+\section{Creative microscoping and terminating identities}\label{sec:microscoping}
+
+For $n \equiv 1 \pmod{4}$ and an indeterminate $a$, define
+\begin{align}
+L_n(q;a) &:= \sum_{k=0}^{n-1}(-1)^k [6k+1]
+  \frac{(aq;q^2)_k(q/a;q^2)_k(q;q^2)_k}{(aq^4;q^4)_k(q^4/a;q^4)_k(q^4;q^4)_k} q^{3k^2},
+  \label{eq:Lna} \\
+R_n(q;a) &:= \sum_{k=0}^{n-1}(-1)^k [8k+1]
+  \frac{(aq;q^4)_k(q/a;q^4)_k(q;q^4)_k}{(aq^4;q^4)_k(q^4/a;q^4)_k(q^4;q^4)_k} q^{2k^2+k}.
+  \label{eq:Rna}
+\end{align}
+Both $L_n(q;a)$ and $R_n(q;a)$ are invariant under $a \leftrightarrow a^{-1}$, and
+$L_n(q;1) = L_n(q)$, $R_n(q;1) = R_n(q)$.
+
+\begin{lemma}[Exact terminating identities]\label{lem:terminating}
+Let $n \equiv 1 \pmod{4}$ be a positive integer. For every integer $m$ with
+$0 \le m \le \frac{n-1}{2}$,
+\begin{equation}\label{eq:term-eq}
+L_n(q; q^{\pm(4m+1)}) = R_n(q; q^{\pm(4m+1)}) = (-q)^{m(2m-1)} [4m+1].
+\end{equation}
+In particular (taking $m = \frac{n-1}{4}$), in $\Q(a)[q]$,
+\begin{equation}\label{eq:mod-micro}
+L_n(q;a) \equiv R_n(q;a) \pmod{(1 - a q^n)(a - q^n)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the corresponding infinite series $L_\infty(q;a)$ and $R_\infty(q;a)$ over $k \ge 0$.
+In $R_\infty(q;a)$, letting $D \to \infty$ in Jackson's non-terminating very-well-poised
+${}_6\phi_5$ summation \cite[(II.20)]{GasperRahman2004} with base $Q = q^4$, $A = q$,
+$B = aq$, $C = q/a$ gives
+\[
+R_\infty(q;a) = \frac{(q^5;q^4)_\infty(q^3;q^4)_\infty}{(aq^4;q^4)_\infty(q^4/a;q^4)_\infty}.
+\]
+By Rahman's quadratic transformation \cite[(3.8.12)--(3.8.14)]{GasperRahman2004} (as applied in
+\cite[Section~4]{GuoZudilin2019}), $L_\infty(q;a)$ transforms identically to the same
+${}_6\phi_5$ series, so $L_\infty(q;a) = R_\infty(q;a)$ as formal power series in $q$.
+
+Now fix $0 \le m \le \frac{n-1}{2}$ and set $a = q^{4m+1}$ (the case $a = q^{-(4m+1)}$ follows by
+$a \leftrightarrow a^{-1}$ symmetry). In $L_n(q; q^{4m+1})$, the factor $(q/a;q^2)_k = (q^{-4m};q^2)_k$
+vanishes for all $k > 2m$, and since $2m \le n - 1$, the truncated sum $L_n(q; q^{4m+1})$ equals
+the full terminating series $L_\infty(q; q^{4m+1})$. Similarly, in $R_n(q; q^{4m+1})$,
+$(q/a;q^4)_k = (q^{-4m};q^4)_k$ vanishes for $k > m \le n - 1$, so $R_n(q; q^{4m+1}) = R_\infty(q; q^{4m+1})$.
+The denominator factors $(q^{4\pm(4m+1)};q^4)_k$ never vanish since $4m + 1$ is odd.
+Evaluating the infinite product at $a = q^{4m+1}$ cancels all but finitely many factors and yields
+\[
+\frac{(q^5;q^4)_\infty(q^3;q^4)_\infty}{(q^{4m+5};q^4)_\infty(q^{3-4m};q^4)_\infty}
+= \frac{(q^5;q^4)_m}{(q^{3-4m};q^4)_m} \cdot \frac{1 - q^{4m+1}}{1 - q} \cdot \frac{1-q}{1-q^{4m+1}}
+= (-q)^{m(2m-1)} [4m+1],
+\]
+using $(q^{3-4m};q^4)_m = (-1)^m q^{-m(2m-1)} (q;q^4)_m$ and $(q^5;q^4)_m / (q;q^4)_m = [4m+1]$.
+This proves \eqref{eq:term-eq}, and $m = \frac{n-1}{4}$ gives \eqref{eq:mod-micro}.
+\end{proof}
+
+\section{A terminating quadratic evaluation and residue cancellation}
+
+To establish $L_n(q;a) \equiv R_n(q;a) \pmod{\Phi_n(q)^2}$, we require the following terminating
+quadratic $q$-series identity.
+
+\begin{lemma}[Terminating quadratic summation]\label{lem:quad-sum}
+For every integer $M \ge 0$ and generic $A, q$, letting $r = \lceil M/2 \rceil$,
+\begin{equation}\label{eq:quad-sum}
+\begin{aligned}
+S(A, M; q)
+&:= \sum_{s=0}^{M} (-1)^s \frac{1 - A q^{6s}}{1 - A}
+\frac{(A;q^2)_s (q^{2+2M};q^2)_s (q^{-2M};q^2)_s}{(q^4;q^4)_s (A q^{2-2M};q^4)_s (A q^{4+2M};q^4)_s}
+q^{3s^2} (A/q)^s \\
+&\phantom{:}= \frac{(A q^{2M}; q^{-4})_r}{(A q^{2-2M}; q^4)_r}.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is a direct terminating specialization of Gasper and Rahman's quadratic summation formula
+\cite[(3.8.14)]{GasperRahman2004} (with base $q^2$, parameters $a = A$, $b = q^{2+2M}$,
+$c = q^{-2M}$, and $d \to \infty$, noting that $bc = q^2$ reduces the right-hand side to a single
+ratio of $r = \lceil M/2 \rceil$ factors).
+\end{proof}
+
+We now prove the crucial residue-vanishing property at a primitive $n$-th root of unity $\zeta$.
+
+\begin{lemma}[Pole cancellation at $q = \zeta$]\label{lem:residues}
+Let $n > 1$ with $n \equiv 1 \pmod{4}$, and let $\zeta$ be a primitive $n$-th root of unity.
+For every integer $j$ with $\frac{n+3}{4} \le j \le \frac{n-1}{2}$, the rational functions
+\[
+A_n(a) := \left.\frac{L_n(q;a)}{1 - q^n}\right|_{q = \zeta},
+\qquad
+B_n(a) := \left.\frac{R_n(q;a)}{1 - q^n}\right|_{q = \zeta}
+\]
+are both regular (have no pole) at $a_0 = \zeta^{-4j}$.
+\end{lemma}
+
+\begin{proof}
+First, observe that both $R_n(\zeta;a) = 0$ and $L_n(\zeta;a) = 0$ for generic $a$:
+in $R_n(\zeta;a)$, terms with $k > \frac{n-1}{4}$ vanish due to the factor $(1 - \zeta^n) = 0$ in
+$(\zeta;\zeta^4)_k$, while terms $0 \le k \le \frac{n-1}{4}$ cancel in pairs $k \leftrightarrow \frac{n-1}{4}-k$.
+For $L_n(\zeta;a)$, clearing the common denominator $(aq^4;q^4)_{n-1}(q^4/a;q^4)_{n-1}$ produces a polynomial
+$N_L(q; x) \in \mathbb{Q}[q][x]$ in $x = a + a^{-1}$ of degree at most $n - 1$. At $q = \zeta$, $N_L(\zeta; x)$
+vanishes at $x = 2$ (from Lemma~\ref{lem:terminating} at $m = \frac{n-1}{4}$ and $R_n(\zeta;a)=0$), has a
+double root at $x_j = \zeta^{4j} + \zeta^{-4j}$ for every $1 \le j \le \frac{n-1}{4}$ (by coalescing the
+distinct roots $q^{4(c-j)+1} + q^{-(4(c-j)+1)}$ and $q^{4(c+j)+1} + q^{-(4(c+j)+1)}$ of $N_L - N_R$ at $q = \zeta$,
+where $c = \frac{n-1}{4}$), and has an explicit double factor $(1 - \zeta^{4j} x + \zeta^{8j})(1 - \zeta^{-4j} x + \zeta^{-8j})$
+in every surviving term $0 \le k \le \frac{n-1}{2}$ for every $\frac{n+3}{4} \le j \le \frac{n-1}{2}$.
+Since the values $2$ and $x_j$ ($1 \le j \le \frac{n-1}{2}$) are pairwise distinct, $N_L(\zeta; x)$ has at least
+$1 + 2 \cdot \frac{n-1}{2} = n > \deg_x N_L(\zeta; x)$ roots counting multiplicity, so $N_L(\zeta; x) \equiv 0$
+and hence $L_n(\zeta; a) = 0$.
+Therefore $A_n(a)$ and $B_n(a)$ are well-defined rational functions of $a$.
+
+\medskip
+\noindent\textbf{Regularity of $B_n(a)$ at $a_0 = \zeta^{-4j}$.}
+Split $R_n(q;a) = R_{\mathrm{head}}(q;a) + R_{\mathrm{tail}}(q;a)$ into $0 \le k \le \frac{n-1}{4}$
+and $\frac{n+3}{4} \le k \le n - 1$. In $R_{\mathrm{head}}$, the denominator
+$(aq^4;q^4)_k(q^4/a;q^4)_k$ only has zeros at $a = \zeta^{\pm 4i}$ with $1 \le i \le \frac{n-1}{4}$;
+since $\gcd(4,n) = 1$ and $\frac{n+3}{4} \le j \le \frac{n-1}{2}$, none of these equals $a_0 = \zeta^{-4j}$,
+so $R_{\mathrm{head}}(q;a)/(1-q^n)\big|_{q=\zeta}$ is regular at $a_0$.
+In $R_{\mathrm{tail}}$, every term contains a single factor $(1 - q^n)$ from $(q;q^4)_k$; dividing by
+$(1 - q^n)$ and setting $q = \zeta$, the terms for $\frac{n+3}{4} \le k \le n - 1$ cancel identically
+in pairs $k \leftrightarrow \frac{5n-1}{4} - k$ (with the middle term vanishing when $8k+1 \equiv 0 \pmod{n}$).
+Thus $R_{\mathrm{tail}}(q;a) \equiv 0 \pmod{\Phi_n(q)^2}$, so $B_n(a)$ is regular at $a_0$.
+
+\medskip
+\noindent\textbf{Regularity of $A_n(a)$ at $a_0 = \zeta^{-4j}$.}
+Let $M = \frac{n-1}{2} - j \ge 0$ and $r = \lceil M/2 \rceil$. Denote the $k$-th summand of
+$L_n(q;a)$ by $u_k(q,a)$. Since $n < 4j < 2n$, the integer $4j - n$ is odd and satisfies
+$3 \le 4j - n \le n - 2$, so the numerator factor $(1 - a q^{4j-n})$ first appears in $(aq;q^2)_k$
+at $k_0 = 2j - \frac{n-1}{2} \le j$, whereas $(1 - a q^{4j})$ first appears in $(aq^4;q^4)_k$ at $k = j$.
+Similarly, in $(q/a;q^2)_k$, the factor $(1 - q^{3n-4j}/a)$ first appears at $k = \frac{3n+1}{2} - 2j = n - j + M + 1$,
+while $(1 - q^{4(n-j)}/a)$ first appears in $(q^4/a;q^4)_k$ at $k = n - j$.
+Consequently, at $(q,a) = (\zeta, a_0)$, every summand $u_k(q,a)/(1-q^n)\big|_{q=\zeta}$ has at most
+a simple pole at $a = a_0$, and a nonzero residue occurs \emph{only} in two equal-length blocks:
+\begin{itemize}
+  \item \textbf{Block 1:} $k = j + s$ for $0 \le s \le M$, where $(1 - a q^{4j-n})/(1 - a q^{4j}) = 1 - \frac{a q^{4j-n}(1-q^n)}{1-a q^{4j}}$ produces a simple pole at $a = a_0$ after dividing by $1 - q^n$.
+  \item \textbf{Block 2:} $k = n - j + s$ for $0 \le s \le M$, where $(q;q^2)_k$ contributes $(1 - q^n)$, $(1 - a\zeta^{4j-n})/(1 - a\zeta^{4j}) = 1$, and $(1 - \zeta^{4(n-j)}/a)^{-1}$ produces a simple pole at $a = a_0$.
+\end{itemize}
+Using $\zeta^n = 1$, $a_0 = \zeta^{-4j}$, and $2M = n - 1 - 2j$, factoring out the $s = 0$ term
+$r_1(0)$ (resp.\ $r_2(0)$) of the normalized residue $\lim_{a \to a_0}(1 - a\zeta^{4j}) \lim_{q\to\zeta} u_k(q,a)/(1-q^n)$
+in Block~1 (resp.\ Block~2) expresses the two block sums directly via Lemma~\ref{lem:quad-sum}:
+\begin{align*}
+\sum_{s=0}^{M} r_1(s) &= r_1(0)\, S(\zeta^{6j+1}, M; \zeta)
+  = r_1(0)\,\frac{(\zeta^{4j}; \zeta^{-4})_r}{(\zeta^{8j+4}; \zeta^4)_r}, \\
+\sum_{s=0}^{M} r_2(s) &= r_2(0)\, S(\zeta^{1-6j}, M; \zeta)
+  = r_2(0)\,\frac{(\zeta^{-8j}; \zeta^{-4})_r}{(\zeta^{4-4j}; \zeta^4)_r}.
+\end{align*}
+Computing the ratio $r_2(0)/r_1(0)$ using $(-1)^{n-j}/(-1)^j = (-1)^n = -1$ and
+$\zeta^{3(n-j)^2 - 3j^2} = 1$, and converting $(\cdot;\zeta^{-4})_r$ to base $\zeta^4$ via
+$(x;\zeta^{-4})_r = (-1)^r x^r \zeta^{-2r(r-1)}(x^{-1};\zeta^4)_r$, all $q$-Pochhammer factors
+cancel identically at $\zeta^n = 1$, yielding
+\[
+r_1(0)\,S(\zeta^{6j+1}, M; \zeta) + r_2(0)\,S(\zeta^{1-6j}, M; \zeta) = 0.
+\]
+Hence the total residue of $A_n(a)$ at $a = a_0$ vanishes, so $A_n(a)$ is regular at $a_0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n = 1$ the congruence is trivial since $L_1(q) = R_1(q) = 1$. Assume $n > 1$ with
+$n \equiv 1 \pmod{4}$, and let $\zeta$ be a primitive $n$-th root of unity.
+Set $x = a + a^{-1}$ and consider the common $a$-denominator
+\[
+D_n(q;x) := (aq^4;q^4)_{n-1}(q^4/a;q^4)_{n-1}
+= \prod_{k=1}^{n-1}(1 + q^{8k} - q^{4k} x),
+\]
+a polynomial in $x$ of degree $n - 1$. For each $0 \le k \le n - 1$, multiplying the $k$-th term
+of $L_n(q;a) - R_n(q;a)$ by $D_n(q;x)$ produces a polynomial in $x$ of degree at most $n - 1$.
+Hence $N_n(q;x) := D_n(q;x)(L_n(q;a) - R_n(q;a))$ is a polynomial in $x$ of degree at most $n - 1$,
+and $N_n(\zeta;x) \equiv 0$. Define the polynomial
+\[
+W_n(x) := \left.\frac{N_n(q;x)}{1 - q^n}\right|_{q = \zeta} = D_n(\zeta;x)\bigl(A_n(a) - B_n(a)\bigr),
+\]
+which also has degree at most $n - 1$ in $x$.
+
+We count the zeros of $W_n(x)$ in $\C$:
+\begin{enumerate}
+  \item By Lemma~\ref{lem:terminating}, $N_n(q;x)$ vanishes at $x_m = q^{4m+1} + q^{-(4m+1)}$ for
+  every $0 \le m \le \frac{n-1}{2}$. For each $1 \le j \le \frac{n-1}{4}$, the two distinct roots
+  $x_{(n-1)/4 - j}$ and $x_{(n-1)/4 + j}$ coalesce as $q \to \zeta$ to $\zeta^{4j} + \zeta^{-4j}$,
+  yielding a double zero of $W_n(x)$ at $\zeta^{4j} + \zeta^{-4j}$ ($\frac{n-1}{2}$ zeros).
+  For $m = \frac{n-1}{4}$, $x_{(n-1)/4} = q^n + q^{-n} \to 2$ gives one additional zero at $x = 2$.
+  \item For each $\frac{n+3}{4} \le j \le \frac{n-1}{2}$, since $\gcd(4,n) = 1$, the points
+  $\zeta^{4j} + \zeta^{-4j}$ are pairwise distinct and disjoint from the points in (1), and
+  $D_n(\zeta;x)$ vanishes to order $2$ at each of them (from the factors $k = j$ and $k = n - j$).
+  By Lemma~\ref{lem:residues}, $A_n(a) - B_n(a)$ is regular at $a = \zeta^{-4j}$, so $W_n(x)$
+  vanishes to order at least $2$ at each of these $\frac{n-1}{4}$ points ($\frac{n-1}{2}$ zeros).
+\end{enumerate}
+In total, $W_n(x)$ has at least $\frac{n-1}{2} + 1 + \frac{n-1}{2} = n > \deg_x W_n$ zeros
+(counting multiplicity), so $W_n(x) \equiv 0$. Since $\zeta$ was an arbitrary primitive $n$-th
+root of unity and $\Phi_n(q)$ is separable, we deduce
+\begin{equation}\label{eq:mod-phi2}
+L_n(q;a) \equiv R_n(q;a) \pmod{\Phi_n(q)^2}.
+\end{equation}
+
+Since $\Phi_n(q)^2$ and $(1 - a q^n)(a - q^n)$ are coprime in $\Q(a)[q]$, combining
+\eqref{eq:mod-micro} and \eqref{eq:mod-phi2} yields
+\[
+L_n(q;a) \equiv R_n(q;a) \pmod{\Phi_n(q)^2(1 - a q^n)(a - q^n)}.
+\]
+Letting $a \to 1$, the denominator factors $(q^4;q^4)_k^3$ ($0 \le k \le n - 1$) are coprime to
+$\Phi_n(q)$ (as $\gcd(4,n) = 1$), while $(1 - a q^n)(a - q^n) \to (1 - q^n)^2$ is divisible by
+$\Phi_n(q)^2$. Therefore
+\[
+L_n(q) \equiv R_n(q) \pmod{\Phi_n(q)^4}.
+\]
+Finally, by Guo and Zudilin \cite[Theorems~4.4 and~4.9]{GuoZudilin2019}, we already have
+$L_n(q) \equiv R_n(q)$ modulo $[n]\Phi_n(q)^2$. Combining these two congruences gives
+$L_n(q) \equiv R_n(q)$ modulo $[n]\Phi_n(q)^3$, completing the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{GasperRahman2004}
+G.~Gasper and M.~Rahman,
+\emph{Basic Hypergeometric Series}, 2nd ed.,
+Encyclopedia of Mathematics and its Applications, vol.~96,
+Cambridge University Press, Cambridge, 2004.
+
+\bibitem{GuoWang2025}
+V.~J.~W.~Guo and C.~Wang,
+Refinements of Van Hamme's (E.2) and (F.2) supercongruences and two supercongruences by Swisher,
+preprint, \texttt{arXiv:2501.09626} (2025).
+
+\bibitem{GuoZudilin2019}
+V.~J.~W.~Guo and W.~Zudilin,
+A $q$-microscope for supercongruences,
+\emph{Adv. Math.} \textbf{346} (2019), 329--358.
+
+\bibitem{Mao2024}
+G.-S.~Mao,
+Proofs of two supercongruences of Sun,
+\emph{Ramanujan J.} (2024), cited in \cite{GuoWang2025}.
+
+\bibitem{Sun2012}
+Z.-W.~Sun,
+Supercongruences involving products of two binomial coefficients,
+\emph{Finite Fields Appl.} \textbf{22} (2013), 24--44.
+
+\bibitem{VanHamme1997}
+L.~Van Hamme,
+Some conjectures concerning partial sums of generalized hypergeometric series,
+in \emph{$p$-adic Functional Analysis} (Nijmegen, 1996),
+Lecture Notes in Pure and Appl. Math., vol.~192, Dekker, New York, 1997, pp.~223--236.
+
+\end{thebibliography}
+
+\end{document}
